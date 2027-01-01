@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Medieval Conquest: Age of Kingdoms — a real-time 3D medieval warfare, siege and kingdom simulation game." />
+    <title>Medieval Conquest — Age of Kingdoms</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2316203a'/><path d='M14 46V26l8-6 8 6v20M34 46V20l8-6 8 6v26' stroke='%23e2bd62' stroke-width='4' fill='none'/><path d='M10 46h44' stroke='%23e2bd62' stroke-width='4'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-DA_7sfdH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D-0uU2JT.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- TITLE SCREEN -->
+      <section id="screen-title" class="screen"></section>
+
+      <!-- CAMPAIGN SCREEN -->
+      <section id="screen-campaign" class="screen hidden">
+        <header id="camp-top">
+          <div class="brand">
+            <div class="brand-crest" id="brand-crest"></div>
+            <div>
+              <div class="brand-title">MEDIEVAL CONQUEST</div>
+              <div class="brand-sub" id="brand-sub">Age of Kingdoms</div>
+            </div>
+          </div>
+          <div id="camp-resources" class="resources"></div>
+          <div id="camp-date" class="date-plaque"></div>
+          <div class="top-actions">
+            <button id="btn-audio" class="icon-btn" title="Toggle sound">♪</button>
+            <button id="btn-menu" class="ghost-btn">Menu</button>
+          </div>
+        </header>
+        <main id="camp-main">
+          <section id="map-wrap">
+            <canvas id="camp-map"></canvas>
+            <div id="camp-objectives" class="map-objectives"></div>
+            <div id="camp-season" class="map-season"></div>
+            <div id="map-controls" class="map-controls">
+              <button id="map-zoom-in" title="Zoom in">+</button>
+              <button id="map-zoom-out" title="Zoom out">−</button>
+              <button id="map-center" title="Reset view">⌖</button>
+            </div>
+            <div id="map-legend" class="map-legend"></div>
+            <div id="map-tooltip" class="map-tooltip"></div>
+            <div id="map-banner" class="map-banner hidden"></div>
+          </section>
+          <aside id="camp-side">
+            <nav id="camp-tabs"></nav>
+            <div id="camp-panel"></div>
+          </aside>
+        </main>
+        <footer id="camp-footer">
+          <div id="camp-hint">Left-click to select an army or settlement. Right-click the map to march. Space ends the day.</div>
+          <div id="camp-turn">
+            <div id="turn-info"></div>
+            <button id="btn-endday" class="gold-btn">End Day ▸</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- BATTLE SCREEN -->
+      <section id="screen-battle" class="screen hidden">
+        <canvas id="battle-canvas"></canvas>
+        <div id="battle-hud">
+          <div id="battle-top">
+            <div class="b-title">
+              <div id="battle-name">The Storming of Greywater</div>
+              <div id="battle-sub" class="b-sub"></div>
+            </div>
+            <div class="b-balance">
+              <div class="b-balance-labels"><span id="b-ally-label">Your Host</span><span id="b-timer">08:00</span><span id="b-enemy-label">Enemy</span></div>
+              <div class="b-bar"><div id="b-bar-ally"></div><div id="b-bar-enemy"></div></div>
+            </div>
+            <div class="b-actions">
+              <button id="b-cam" class="ghost-btn" title="Toggle commander / hero view (C)">Commander View</button>
+              <button id="b-help" class="ghost-btn">Controls</button>
+              <button id="b-retreat" class="ghost-btn danger">Withdraw</button>
+            </div>
+          </div>
+          <div id="battle-feed"></div>
+          <div id="battle-goal"></div>
+          <div id="battle-cards"></div>
+          <div id="battle-orders">
+            <button data-order="advance" class="order-btn"><b>Advance</b><span>Q</span></button>
+            <button data-order="charge" class="order-btn"><b>Charge</b><span>E</span></button>
+            <button data-order="hold" class="order-btn"><b>Hold</b><span>F</span></button>
+            <button data-order="assault" class="order-btn"><b>Storm Walls</b><span>R</span></button>
+            <button data-order="rally" class="order-btn gold"><b>Rally</b><span>G</span></button>
+          </div>
+          <div id="battle-avatar">
+            <div class="av-name" id="av-name">King Aldric IV</div>
+            <div class="av-hp"><div id="av-hp-fill"></div></div>
+            <div class="av-hint" id="av-hint">Press <b>C</b> for Hero View · WASD move · Space / Click strike</div>
+          </div>
+          <div id="battle-hint">Select companies with <b>1–9</b> or click · <b>Right-click</b> to move / attack · <b>C</b> toggles Commander / Hero view</div>
+        </div>
+        <div id="battle-loading"><div class="loader-crest"></div><div id="battle-loading-text">Raising the banners…</div></div>
+        <div id="battle-result" class="hidden"></div>
+      </section>
+
+      <div id="modal-root"></div>
+      <div id="toast-root"></div>
+    </div>
+  </body>
+</html>
